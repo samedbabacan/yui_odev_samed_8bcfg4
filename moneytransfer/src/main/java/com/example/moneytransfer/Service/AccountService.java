@@ -1,0 +1,40 @@
+package com.example.moneytransfer.Service;
+
+import com.example.moneytransfer.entity.Account;
+import com.example.moneytransfer.entity.Customer;
+import com.example.moneytransfer.repository.AccountRepository;
+import com.example.moneytransfer.repository.CustomerRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.math.BigDecimal;
+
+@Service
+public class AccountService {
+    private final AccountRepository accountRepository;
+    private final CustomerRepository customerRepository;
+    public AccountService(AccountRepository accountRepository, CustomerRepository customerRepository) {
+        this.accountRepository = accountRepository;
+        this.customerRepository = customerRepository;
+    }
+    public Account create(Long customerId, BigDecimal initialBalance){
+        if (initialBalance == null || initialBalance.signum() < 0){
+            throw new IllegalArgumentException("Bakiye boş veya negatif olamaz.");
+        }
+        Customer customer = customerRepository.findById(customerId).orElseThrow(() -> new IllegalArgumentException("Müşteri bulunamadı."));
+        return accountRepository.save(new Account(customer, initialBalance));
+    }
+    public java.util.List<Account> list() {
+        return accountRepository.findAll();
+    }
+    @Transactional
+    public Account setActive(Long accountId, boolean active) {
+        Account account = accountRepository.findById(accountId)
+                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı"));
+        if (active) {
+            account.activate();
+        } else {
+            account.deactivate();
+        }
+        return account;
+    }
+}

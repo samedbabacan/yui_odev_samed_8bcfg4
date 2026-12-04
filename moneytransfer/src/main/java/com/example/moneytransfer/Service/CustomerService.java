@@ -1,0 +1,23 @@
+package com.example.moneytransfer.Service;
+
+import com.example.moneytransfer.entity.Customer;
+import com.example.moneytransfer.repository.CustomerRepository;
+import org.springframework.stereotype.Service;
+@Service
+public class CustomerService
+{
+    private final CustomerRepository customerRepository;
+    public CustomerService(CustomerRepository customerRepository)
+    {
+        this.customerRepository = customerRepository;
+    }
+    public Customer create(String name){
+        if (name == null ||name.isBlank()){
+            throw new IllegalArgumentException("Müşteri ismi boş olamaz.");
+        }
+
+        Customer customer = new Customer(name);
+        return customerRepository.save(customer);
+    }
+}
+
