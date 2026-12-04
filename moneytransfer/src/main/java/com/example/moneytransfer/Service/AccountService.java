@@ -4,6 +4,9 @@ import com.example.moneytransfer.entity.Account;
 import com.example.moneytransfer.entity.Customer;
 import com.example.moneytransfer.repository.AccountRepository;
 import com.example.moneytransfer.repository.CustomerRepository;
+import com.example.moneytransfer.repository.MoneyTransactionRepository;
+import com.example.moneytransfer.entity.MoneyTransaction;
+import com.example.moneytransfer.entity.TransactionType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
@@ -12,9 +15,11 @@ import java.math.BigDecimal;
 public class AccountService {
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
-    public AccountService(AccountRepository accountRepository, CustomerRepository customerRepository) {
+    private final MoneyTransactionRepository transactionRepository;
+    public AccountService(AccountRepository accountRepository, CustomerRepository customerRepository, MoneyTransactionRepository transactionRepository) {
         this.accountRepository = accountRepository;
         this.customerRepository = customerRepository;
+        this.transactionRepository = transactionRepository;
     }
     public Account create(Long customerId, BigDecimal initialBalance){
         if (initialBalance == null || initialBalance.signum() < 0){
@@ -45,6 +50,11 @@ public class AccountService {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
         account.deposit(amount);
+
+        MoneyTransaction record = new MoneyTransaction(
+                TransactionType.DEPOSIT, null, account, amount);
+        record.markSuccess();
+        transactionRepository.save(record);
         return account;
     }
     @Transactional
@@ -55,6 +65,11 @@ public class AccountService {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
         account.withdraw(amount);
+
+        MoneyTransaction record = new MoneyTransaction(
+                TransactionType.WITHDRAW, account, null, amount);
+        record.markSuccess();
+        transactionRepository.save(record);
         return account;
     }
 }
