@@ -32,4 +32,16 @@ public class AccountController {
     public Account activate(@PathVariable Long id) {
         return accountService.setActive(id, true);
     }
+    record AmountRequest(BigDecimal amount) { }
+
+    @PostMapping("/{id}/deposit")
+    public Account deposit(@PathVariable Long id, @RequestBody AmountRequest request) {
+        return accountService.deposit(id, request.amount());
+    }
+
+    @PostMapping("/{id}/withdraw")
+    public Account withdraw(@PathVariable Long id, @RequestBody AmountRequest request) {
+        return accountService.withdraw(id, request.amount());
+    }
+
 }

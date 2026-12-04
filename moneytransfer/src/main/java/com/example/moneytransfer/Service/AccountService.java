@@ -37,4 +37,24 @@ public class AccountService {
         }
         return account;
     }
+    @Transactional
+    public Account deposit(Long accountId, BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Tutar 0'dan büyük olmalı.");
+        }
+        Account account = accountRepository.findById(accountId)
+                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+        account.deposit(amount);
+        return account;
+    }
+    @Transactional
+    public Account withdraw(Long accountId, BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Tutar 0'dan büyük olmalı");
+        }
+        Account account = accountRepository.findById(accountId)
+                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+        account.withdraw(amount);
+        return account;
+    }
 }
