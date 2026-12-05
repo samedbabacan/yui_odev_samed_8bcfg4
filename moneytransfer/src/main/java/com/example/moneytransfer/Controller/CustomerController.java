@@ -20,4 +20,12 @@ public class CustomerController {
     public Customer create(@RequestBody CreateCustomerRequest request){
         return customerService.create(request.name());
     }
+    @GetMapping
+    public java.util.List<Customer> list(){
+        return customerService.list();
+    }
+    @PutMapping("/{id}")
+    public Customer update(@PathVariable Long id, @RequestBody CreateCustomerRequest request){
+        return customerService.update(id,request.name());
+    }
 }
