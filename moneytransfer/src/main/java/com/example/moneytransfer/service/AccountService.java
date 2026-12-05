@@ -72,4 +72,7 @@ public class AccountService {
         transactionRepository.save(record);
         return account;
     }
+    public Account get(Long accountId) {
+        return accountRepository.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+    }
 }

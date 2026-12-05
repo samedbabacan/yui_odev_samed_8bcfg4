@@ -43,5 +43,9 @@ public class AccountController {
     public Account withdraw(@PathVariable Long id, @RequestBody AmountRequest request) {
         return accountService.withdraw(id, request.amount());
     }
+    @GetMapping("/{id}")
+    public Account get(@PathVariable Long id) {
+        return accountService.get(id);
+    }
 
 }
