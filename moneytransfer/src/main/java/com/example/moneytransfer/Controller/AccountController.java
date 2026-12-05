@@ -1,7 +1,7 @@
 package com.example.moneytransfer.Controller;
 
 import com.example.moneytransfer.entity.Account;
-import com.example.moneytransfer.Service.AccountService;
+import com.example.moneytransfer.service.AccountService;
 import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 

@@ -1,6 +1,6 @@
 package com.example.moneytransfer.Controller;
 
-import com.example.moneytransfer.Service.CustomerService;
+import com.example.moneytransfer.service.CustomerService;
 import com.example.moneytransfer.entity.Customer;
 import org.springframework.web.bind.annotation.*;
 

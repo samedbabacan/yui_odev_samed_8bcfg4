@@ -1,4 +1,4 @@
-package com.example.moneytransfer.Service;
+package com.example.moneytransfer.service;
 
 import com.example.moneytransfer.entity.Account;
 import com.example.moneytransfer.entity.Customer;
