@@ -31,4 +31,27 @@ public class FailedTransactionService {
         record.markFailed(reason);
         moneyTransactionRepository.save(record);
     }
+    @Transactional
+    public void recordFailedSingle(TransactionType type, Long accountId,
+                                   BigDecimal amount, String reason) {
+        if (amount == null || amount.signum() <= 0) {
+            return;
+        }
+        Account account = accountRepository.findById(accountId).orElse(null);
+        if (account == null) {
+            return;
+        }
+        Account from = null;
+        Account to = null;
+
+        if (type == TransactionType.WITHDRAW) {
+            from = account;
+        } else if (type == TransactionType.DEPOSIT) {
+            to = account;
+        }
+
+        MoneyTransaction record = new MoneyTransaction(type, from, to, amount);
+        record.markFailed(reason);
+        moneyTransactionRepository.save(record);
+    }
 }

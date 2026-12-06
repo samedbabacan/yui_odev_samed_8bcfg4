@@ -1,7 +1,10 @@
 package com.example.moneytransfer.controller;
 
 import com.example.moneytransfer.entity.Account;
+import com.example.moneytransfer.entity.TransactionType;
 import com.example.moneytransfer.service.AccountService;
+import com.example.moneytransfer.service.FailedTransactionService;
+import com.example.moneytransfer.entity.TransactionType;
 import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 
@@ -10,8 +13,10 @@ import java.math.BigDecimal;
 
 public class AccountController {
     private final AccountService accountService;
-    public AccountController(AccountService accountService) {
+    private final FailedTransactionService failedTransactionService;
+    public AccountController(AccountService accountService, FailedTransactionService failedTransactionService) {
         this.accountService = accountService;
+        this.failedTransactionService = failedTransactionService;
     }
     record CreateAccountRequest(Long customerId, BigDecimal initialBalance) { }
 
@@ -36,12 +41,24 @@ public class AccountController {
 
     @PostMapping("/{id}/deposit")
     public Account deposit(@PathVariable Long id, @RequestBody AmountRequest request) {
-        return accountService.deposit(id, request.amount());
+        try{
+            return accountService.deposit(id, request.amount());
+        } catch (IllegalArgumentException e) {
+            failedTransactionService.recordFailedSingle(
+                    TransactionType.DEPOSIT, id, request.amount(), e.getMessage());
+            throw e;
+        }
     }
 
     @PostMapping("/{id}/withdraw")
     public Account withdraw(@PathVariable Long id, @RequestBody AmountRequest request) {
-        return accountService.withdraw(id, request.amount());
+        try {
+             return accountService.withdraw(id, request.amount());
+        } catch (IllegalArgumentException e) {
+            failedTransactionService.recordFailedSingle(
+                    TransactionType.WITHDRAW, id, request.amount(), e.getMessage());
+            throw e;
+        }
     }
     @GetMapping("/{id}")
     public Account get(@PathVariable Long id) {
