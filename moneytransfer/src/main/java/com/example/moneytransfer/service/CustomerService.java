@@ -5,6 +5,7 @@ import com.example.moneytransfer.entity.Customer;
 import com.example.moneytransfer.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.example.moneytransfer.exception.NotFoundException;
 
 @Service
 public class CustomerService {
@@ -32,7 +33,7 @@ public class CustomerService {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Müşteri ismi boş olamaz");
         }
-        Customer customer = customerRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Müşteri bulunamadı."));
+        Customer customer = customerRepository.findById(id).orElseThrow(() -> new NotFoundException("Müşteri bulunamadı."));
         customer.changeName(name);
         return customer;
 

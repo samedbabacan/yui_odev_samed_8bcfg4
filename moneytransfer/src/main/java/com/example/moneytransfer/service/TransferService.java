@@ -8,6 +8,7 @@ import com.example.moneytransfer.repository.MoneyTransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
+import com.example.moneytransfer.exception.NotFoundException;
 
 @Service
 public class TransferService {
@@ -34,9 +35,9 @@ public class TransferService {
         Long secondId = Math.max(fromId, toId);
 
         Account first = accountRepository.findByIdForUpdate(firstId)
-                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı"));
+                .orElseThrow(() -> new NotFoundException("Hesap bulunamadı"));
         Account second = accountRepository.findByIdForUpdate(secondId)
-                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı"));
+                .orElseThrow(() -> new NotFoundException("Hesap bulunamadı"));
 
         Account from;
         Account to;

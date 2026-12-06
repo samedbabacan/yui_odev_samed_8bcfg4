@@ -10,7 +10,7 @@ import com.example.moneytransfer.entity.TransactionType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
-
+import com.example.moneytransfer.exception.NotFoundException;
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
@@ -25,7 +25,7 @@ public class AccountService {
         if (initialBalance == null || initialBalance.signum() < 0){
             throw new IllegalArgumentException("Bakiye boş veya negatif olamaz.");
         }
-        Customer customer = customerRepository.findById(customerId).orElseThrow(() -> new IllegalArgumentException("Müşteri bulunamadı."));
+        Customer customer = customerRepository.findById(customerId).orElseThrow(() -> new NotFoundException("Müşteri bulunamadı."));
         return accountRepository.save(new Account(customer, initialBalance));
     }
     public java.util.List<Account> list() {
@@ -34,7 +34,7 @@ public class AccountService {
     @Transactional
     public Account setActive(Long accountId, boolean active) {
         Account account = accountRepository.findById(accountId)
-                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı"));
+                .orElseThrow(() -> new NotFoundException("Hesap bulunamadı"));
         if (active) {
             account.activate();
         } else {
@@ -48,7 +48,7 @@ public class AccountService {
             throw new IllegalArgumentException("Tutar 0'dan büyük olmalı.");
         }
         Account account = accountRepository.findById(accountId)
-                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+                .orElseThrow(() -> new NotFoundException("Hesap bulunamadı."));
         account.deposit(amount);
 
         MoneyTransaction record = new MoneyTransaction(
@@ -63,7 +63,7 @@ public class AccountService {
             throw new IllegalArgumentException("Tutar 0'dan büyük olmalı");
         }
         Account account = accountRepository.findById(accountId)
-                .orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+                .orElseThrow(() -> new NotFoundException("Hesap bulunamadı."));
         account.withdraw(amount);
 
         MoneyTransaction record = new MoneyTransaction(
@@ -73,6 +73,6 @@ public class AccountService {
         return account;
     }
     public Account get(Long accountId) {
-        return accountRepository.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Hesap bulunamadı."));
+        return accountRepository.findById(accountId).orElseThrow(() -> new NotFoundException("Hesap bulunamadı."));
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.data.jpa.domain.Specification;
 import jakarta.persistence.criteria.Predicate;
 import java.time.*;
 import java.util.*;
+import com.example.moneytransfer.exception.NotFoundException;
 
 @Service
 public class TransactionHistoryService {
@@ -54,6 +55,6 @@ public class TransactionHistoryService {
         return moneyTransactionRepository.findAll(filter, pageable);
     }
     public MoneyTransaction get(Long transactionId) {
-        return moneyTransactionRepository.findById(transactionId).orElseThrow(() -> new IllegalArgumentException("İşlem bulunamadı"));
+        return moneyTransactionRepository.findById(transactionId).orElseThrow(() -> new NotFoundException("İşlem bulunamadı"));
     }
 }
