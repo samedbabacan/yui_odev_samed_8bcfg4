@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 public interface MoneyTransactionRepository
         extends JpaRepository<MoneyTransaction, Long>,
@@ -32,4 +33,7 @@ public interface MoneyTransactionRepository
     long countForAccount(@Param("accountId") Long accountId,
                          @Param("status") TransactionStatus status,
                          @Param("start") Instant start, @Param("end") Instant end);
+
+    List<MoneyTransaction> findByCreatedAtGreaterThanEqualAndCreatedAtLessThan(Instant start, Instant end);
+
 }
