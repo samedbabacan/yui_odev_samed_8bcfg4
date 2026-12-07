@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.moneytransfer.entity.TransactionType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.springdoc.core.annotations.ParameterObject;
 
 @RestController
 public class TransactionController {
@@ -26,7 +27,7 @@ public class TransactionController {
             @RequestParam(required = false) LocalDate endDate,
             @RequestParam(required = false) BigDecimal minAmount,
             @RequestParam(required = false) BigDecimal maxAmount,
-            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) @ParameterObject Pageable pageable) {
         return transactionHistoryService.history(id, type, startDate, endDate, minAmount, maxAmount, pageable).map(TransactionResponse::from);
 
     }
